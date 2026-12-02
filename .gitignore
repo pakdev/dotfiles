@@ -10,3 +10,9 @@ Thumbs.db
 # Ignore LazyGit state
 state.yml
 github_pull_requests.json
+
+# Herdr-generated editor declarations and Python caches
+herdr-app/**/gpui-kit.d.ts
+herdr-app/**/herdr.d.ts
+herdr-app/**/__pycache__/
+herdr-app/**/*.pyc

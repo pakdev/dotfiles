@@ -1,0 +1,163 @@
+{
+  "id": "r0ae72f99d6c514230e889d416e0c4c21",
+  "type": "row",
+  "children": [
+    {
+      "id": "root",
+      "type": "column",
+      "children": [
+        {
+          "id": "bar",
+          "type": "block",
+          "content": {
+            "mod": "vsc",
+            "props": {
+              "role": "bar"
+            }
+          },
+          "size": {
+            "px": 34
+          },
+          "window_drag": true
+        },
+        {
+          "id": "body",
+          "type": "row",
+          "children": [
+            {
+              "id": "activity",
+              "type": "block",
+              "content": {
+                "mod": "vsc",
+                "props": {
+                  "role": "activity"
+                }
+              },
+              "size": {
+                "px": 48
+              }
+            },
+            {
+              "id": "explorer",
+              "type": "block",
+              "content": {
+                "mod": "vsc",
+                "props": {
+                  "role": "explorer"
+                }
+              },
+              "size": {
+                "px": 250
+              }
+            },
+            {
+              "id": "work",
+              "type": "column",
+              "children": [
+                {
+                  "id": "editor",
+                  "type": "block",
+                  "content": {
+                    "mod": "vsc",
+                    "props": {
+                      "role": "editor"
+                    }
+                  },
+                  "size": {
+                    "weight": 1
+                  }
+                },
+                {
+                  "id": "panel-head",
+                  "type": "block",
+                  "content": {
+                    "mod": "vsc",
+                    "props": {
+                      "role": "panel"
+                    }
+                  },
+                  "size": {
+                    "px": 34
+                  }
+                },
+                {
+                  "id": "main",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "header": {
+                        "content": {
+                          "mod": "pane"
+                        },
+                        "reveal": "always",
+                        "height": 26,
+                        "position": "top"
+                      },
+                      "background": "#1e1e1e",
+                      "border": {
+                        "width": 1,
+                        "color": "#2b2b2b"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "#2b2b2b"
+                      },
+                      "radius": 0,
+                      "gap": 0
+                    }
+                  },
+                  "size": {
+                    "weight": 1.25
+                  },
+                  "background": "#1e1e1e"
+                }
+              ],
+              "resizable": false
+            }
+          ],
+          "resizable": false
+        },
+        {
+          "id": "status",
+          "type": "block",
+          "content": {
+            "mod": "vsc",
+            "props": {
+              "role": "status"
+            }
+          },
+          "size": {
+            "px": 24
+          }
+        }
+      ],
+      "background": "#1e1e1e",
+      "colors": {
+        "accent": "#007acc",
+        "background": "#1e1e1e",
+        "border": "#2b2b2b",
+        "terminal_foreground": "#cccccc"
+      },
+      "terminal_padding": [
+        10,
+        6
+      ],
+      "titlebar": "none"
+    },
+    {
+      "id": "b5afdd889d959873c4c09ef488ddd2861",
+      "type": "block",
+      "content": {
+        "mod": "mission-control-github"
+      },
+      "size": {
+        "px": 380
+      }
+    }
+  ],
+  "divider": {
+    "width": 1,
+    "color": "border"
+  }
+}
