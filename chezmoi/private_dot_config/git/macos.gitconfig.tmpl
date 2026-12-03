@@ -1,0 +1,12 @@
+[credential]
+	helper =
+{{ if stat "/usr/local/share/gcm-core/git-credential-manager" -}}
+	helper = /usr/local/share/gcm-core/git-credential-manager
+{{ else -}}
+	helper = osxkeychain
+{{ end -}}
+[credential "azrepos:org/ni"]
+	username = peter.kurlak@emerson.com
+[credential "https://dev.azure.com"]
+	useHttpPath = true
+	msauthUseBroker = false

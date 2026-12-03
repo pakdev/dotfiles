@@ -1,0 +1,6 @@
+{{- $config := omit (include (joinPath .chezmoi.workingTree "opencode/.config/opencode/tui.json") | fromJson) "plugin" -}}
+{{- $plugin := joinPath .chezmoi.homeDir ".config/opencode/plugins/orca-opencode-status-tui/tui.js" -}}
+{{- if stat $plugin -}}
+{{- $config = setValueAtPath "plugin" (list (printf "file://%s" $plugin)) $config -}}
+{{- end -}}
+{{ $config | toPrettyJson }}

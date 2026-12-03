@@ -17,3 +17,5 @@
 	defaultBranch = main
 [diff]
 	external = difft
+[include]
+	path = ~/.config/git/macos.gitconfig

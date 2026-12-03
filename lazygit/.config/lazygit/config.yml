@@ -8,8 +8,12 @@ gui:
       - reverse
 git:
   diffRenderers:
-    - colorArg: never
-      command: delta --dark --paging=never --line-numbers --features chameleon
+    - name: side-by-side
+      colorArg: never
+      command: delta --dark --paging=never --line-numbers --features chameleon --side-by-side --width={{width}}
+    - name: inline
+      colorArg: never
+      command: delta --dark --paging=never --line-numbers --features chameleon --side-by-side=false --width={{width}}
   pagers:
     - colorArg: always
       pager: delta --dark --paging=never

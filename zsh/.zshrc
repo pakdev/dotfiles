@@ -107,8 +107,6 @@ fi
 # We will source zsh-syntax-highlighting at the very end of the file.
 
 # Enhanced completion settings
-autoload -Uz compinit
-compinit
 
 # Case insensitive completion
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
@@ -251,7 +249,9 @@ eval "$(starship init zsh)"
 eval "$(direnv hook zsh)"
 
 # Initialize pyenv after PATH setup so its shims take precedence.
-eval "$(pyenv init - zsh)"
+if command -v pyenv >/dev/null 2>&1; then
+  eval "$(pyenv init - zsh)"
+fi
 
 # Initialize mise
 eval "$(mise activate zsh)"
@@ -259,8 +259,6 @@ eval "$(mise activate zsh)"
 # bun completions
 [ -s "/home/peter/.bun/_bun" ] && source "/home/peter/.bun/_bun"
 
-# Use GPG agent for SSH authentication
-export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
 
 export STOWMAN_DOTDIR=~/git/dotfiles/
 
@@ -271,18 +269,11 @@ elif [[ -f "/usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighti
   source "/usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
 
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/peter.kurlak/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# mise
-eval "$(mise activate zsh)"
 
 # === agent-worktree BEGIN ===
 # NOTE: Don't use 'path'/'status' as variable names - zsh reserves them

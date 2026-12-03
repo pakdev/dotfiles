@@ -18,3 +18,8 @@ vim.keymap.set("n", "ZZ", "<cmd>wqa<cr>", { desc = "Save all and quit all window
 
 -- NDJSON: pretty-print each line with jq
 vim.keymap.set("n", "<leader>jM", "<cmd>%!jq -M .<cr>", { desc = "Pretty-print NDJSON with jq" })
+
+-- Search the current working directory and all descendant directories.
+vim.keymap.set("n", "<leader>g/", function()
+  require("telescope.builtin").live_grep({ search_dirs = { vim.fn.getcwd() } })
+end, { desc = "Grep current directory" })
