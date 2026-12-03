@@ -152,6 +152,8 @@ export PATH="$HOME/.local/bin:$PATH"
 # Add devenv to PATH
 export PATH="$HOME/.nix-profile/bin:$PATH"
 
+# Add omp to path
+export PATH="$HOME/.bun/bin:$PATH"
 # Initialize pyenv so local Python versions resolve through shims.
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d "$PYENV_ROOT/bin" ]] && export PATH="$PYENV_ROOT/bin:$PATH"

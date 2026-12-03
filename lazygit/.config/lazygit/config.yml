@@ -14,9 +14,7 @@ git:
     - name: inline
       colorArg: never
       command: delta --dark --paging=never --line-numbers --features chameleon --side-by-side=false --width={{width}}
-  pagers:
-    - colorArg: always
-      pager: delta --dark --paging=never
+
 customCommands:
   - key: "t"
     command: "open -na Ghostty.app --args -e zsh -lc 'cd {{.SelectedWorktree.Path | quote}} && exec zsh -l'"

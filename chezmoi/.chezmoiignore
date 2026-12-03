@@ -3,4 +3,10 @@
 {{ end -}}
 {{ if ne .chezmoi.os "linux" -}}
 .config/cosmic
+.config/niri
+.config/waybar
+.config/wpaperd
+.config/fuzzel
+.config/swaylock
+.local/bin/lock-screen
 {{ end -}}

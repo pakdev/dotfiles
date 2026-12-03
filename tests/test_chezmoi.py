@@ -61,7 +61,10 @@ class MigrationTests(unittest.TestCase):
                 parts.append(relative.name.removeprefix("symlink_").removesuffix(".tmpl"))
                 if parts[-1].startswith("dot_"):
                     parts[-1] = "." + parts[-1][4:]
-                if parts == [".config", "cosmic"] and platform != "linux":
+                linux_only = parts[:1] == [".config"] and parts[-1] in {
+                    "cosmic", "niri", "waybar", "wpaperd", "fuzzel", "swaylock",
+                } or parts == [".local", "bin", "lock-screen"]
+                if linux_only and platform != "linux":
                     self.assertFalse((home / Path(*parts)).exists())
                     continue
                 target = home / Path(*parts)
